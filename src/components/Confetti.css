@@ -1,0 +1,43 @@
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 500;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: -10px;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(100vh) translateX(var(--x-movement)) rotate(var(--rotation));
+    opacity: 0;
+  }
+}
+
+/* Larger screen confetti */
+@media (min-width: 1024px) {
+  .confetti-piece {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .confetti-piece {
+    width: 6px;
+    height: 6px;
+  }
+}

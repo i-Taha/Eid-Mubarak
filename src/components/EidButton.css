@@ -1,0 +1,102 @@
+.button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.eid-button {
+  position: relative;
+  width: clamp(200px, 80vw, 400px);
+  padding: 20px;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(74, 144, 226, 0.3);
+  color: #ffffff;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.eid-button:hover:not(.completed) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(74, 144, 226, 0.5);
+}
+
+.eid-button.pressed {
+  transform: translateY(2px);
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.eid-button.completed {
+  background-color: #90EE90 !important;
+  cursor: default;
+  pointer-events: none;
+}
+
+.button-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.button-text {
+  position: relative;
+  z-index: 3;
+}
+
+.progress-wave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 50px;
+  transition: width 0.05s linear;
+  animation: wave-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes wave-shimmer {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.button-hint {
+  color: #5A6C7D;
+  font-size: 0.875rem;
+  margin-top: 10px;
+  animation: pulse-hint 2s ease-in-out infinite;
+}
+
+@keyframes pulse-hint {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .eid-button {
+    width: 90vw;
+    max-width: 300px;
+    padding: 18px;
+  }
+
+  .button-hint {
+    font-size: 0.75rem;
+  }
+}

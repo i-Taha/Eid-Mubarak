@@ -1,0 +1,69 @@
+.cursor-trail-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.trail-star {
+  position: fixed;
+  font-size: 1.5rem;
+  font-weight: bold;
+  animation: starFade 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+.trail-star::before {
+  content: '⭐';
+}
+
+.trail-flower {
+  position: fixed;
+  font-size: 1.5rem;
+  animation: flowerFade 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+.trail-flower::before {
+  content: '✿';
+}
+
+@keyframes starFade {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2) rotate(180deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flowerFade {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.3) rotate(-180deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0) rotate(-360deg);
+    opacity: 0;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .trail-star,
+  .trail-flower {
+    font-size: 1rem;
+  }
+}
